@@ -596,7 +596,7 @@
       <p class="mast-en">Kodai Yonehara</p>
       <p class="mast-et">Basic Grammar for Mastering English Conversation</p>
       <h1 class="mast-h"><span>英会話のための</span>基本英文法<wbr><em>完全マスター</em></h1>
-      <p class="mast-sub">瞬間英作・文法理解度チェック・入れ替えドリル・スピーチ＆ライティング・その他</p>
+      <p class="mast-sub">瞬間英作・文法理解度チェック・入れ替えドリル・リーディング・スピーチ＆ライティング・単語帳・その他</p>
     </div>
     <img class="cover" src="img/cover.jpg" width="576" height="820" alt="『英会話のための基本英文法完全マスター』（米原幸大 著・IBCパブリッシング）の表紙">
   </div>
@@ -606,13 +606,14 @@
     <button class="mt" type="button" role="tab" data-m="speak" aria-selected="true"><span class="num">1</span>瞬間英作</button>
     <button class="mt" type="button" role="tab" data-m="check" aria-selected="false"><span class="num">2</span>文法理解度チェック</button>
     <button class="mt" type="button" role="tab" data-m="drill" aria-selected="false"><span class="num">3</span>入れ替えドリル</button>
-    <button class="mt" type="button" role="tab" data-m="sw" aria-selected="false"><span class="num">4</span>スピーチ＆ライティング</button>
-    <button class="mt" type="button" role="tab" data-m="etc" aria-selected="false"><span class="num">5</span>その他</button>
+    <button class="mt" type="button" role="tab" data-m="reading" aria-selected="false"><span class="num">4</span>リーディング</button>
+    <button class="mt" type="button" role="tab" data-m="sw" aria-selected="false"><span class="num">5</span>スピーチ＆ライティング</button>
+    <button class="mt" type="button" role="tab" data-m="tango" aria-selected="false"><span class="num">6</span>単語帳</button>
+    <button class="mt" type="button" role="tab" data-m="etc" aria-selected="false"><span class="num">7</span>その他</button>
     <button class="theme" id="themeBtn" type="button" aria-pressed="false">ダーク</button>
   </div>
   <div class="subnav" id="subnav" hidden>
     <span class="sl">その他</span>
-    <button class="st" type="button" data-m="tango" aria-pressed="false">単語帳</button>
     <button class="st" type="button" data-m="ibunka" aria-pressed="false">異文化コミュ</button>
     <button class="st" type="button" data-m="hatsuon" aria-pressed="false">英語の発音</button>
     <button class="st" type="button" data-m="fukisoku" aria-pressed="false">不規則動詞</button>
@@ -719,6 +720,8 @@
   <div class="mode sub" id="m-ibunka"><iframe class="subapp" data-src="ibunka.html" title="異文化コミュ"></iframe></div>
   <div class="mode sub" id="m-hatsuon"><iframe class="subapp" data-src="hatsuon.html" title="英語の発音"></iframe></div>
   <div class="mode sub" id="m-sw"><iframe class="subapp" data-src="speech.html" title="スピーチ＆ライティング"></iframe></div>
+  <!-- 4 リーディング（中1・中2・中3）：A2（英検準2級）は非表示 -->
+  <div class="mode sub" id="m-reading"><iframe class="rdapp" data-src="reading/a1.html" title="リーディング"></iframe></div>
   <div class="mode sub" id="m-howto"><a href="gakushu.jpg" target="_blank" rel="noopener"><img src="gakushu.jpg" width="1086" height="1448" loading="lazy" alt="学習方法：『英会話のための基本英文法 完全マスター』で伸ばす英語運用力"></a></div>
   <div class="mode sub" id="m-fukisoku"><iframe class="subapp" data-src="fukisoku.html" title="不規則動詞"></iframe></div>
 </div>
@@ -822,7 +825,7 @@ $("chapbar").addEventListener("click", e => {
 });
 $("partbar").addEventListener("click", e => { const b = e.target.closest(".ptab"); if (b) selectLesson(Number(b.dataset.i)); });
 
-const MODE_NAME = { check: "文法理解度チェック", drill: "入れ替えドリル", speak: "瞬間英作", tango: "単語帳", ibunka: "異文化コミュ", hatsuon: "英語の発音", sw: "スピーチ＆ライティング", howto: "学習方法", fukisoku: "不規則動詞" };
+const MODE_NAME = { check: "文法理解度チェック", drill: "入れ替えドリル", speak: "瞬間英作", tango: "単語帳", ibunka: "異文化コミュ", hatsuon: "英語の発音", reading: "リーディング", sw: "スピーチ＆ライティング", howto: "学習方法", fukisoku: "不規則動詞" };
 function drawHead(){
   const L = LESSONS[LI];
   $("head").innerHTML =
@@ -853,7 +856,7 @@ function setMode(m){
 }
 
 /* ===== 7 その他（異文化コミュ・英語の発音・不規則動詞・学習方法）===== */
-const ETC = ["tango", "ibunka", "hatsuon", "fukisoku", "howto"];
+const ETC = ["ibunka", "hatsuon", "fukisoku", "howto"];
 function navSync(){
   const etc = ETC.includes(MODE);
   document.querySelectorAll(".mt").forEach(b => b.setAttribute("aria-selected", String(b.dataset.m === MODE || (etc && b.dataset.m === "etc"))));
