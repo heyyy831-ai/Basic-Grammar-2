@@ -454,18 +454,6 @@
   #m-check .vcard h3 .vi{flex:none;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:11px}
   #m-check .vcard p{margin:0 0 10px;font-size:13px;color:var(--ink-2)}
   #m-check .vcard video{display:block;width:100%;max-width:880px;aspect-ratio:16/9;background:#000;border-radius:10px}
-  /* 文法イラスト（インフォグラフィック） */
-  #m-check .vcard .ig-btn{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:9px 18px;font-size:14px;border-radius:99px;border:1px solid var(--navy);background:var(--navy);color:var(--paper);font-weight:700;cursor:pointer}
-  #m-check .vcard .ig-btn:hover{filter:brightness(1.1)}
-  #m-check .vcard .ig-btn .ig-i{width:20px;height:20px;border-radius:5px;background:var(--paper);color:var(--navy);display:grid;place-items:center;font-size:11px}
-  .igv{position:fixed;inset:0;z-index:100;background:rgba(10,14,20,.92);display:flex;flex-direction:column}
-  .igv[hidden]{display:none}
-  .igv-bar{flex:none;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;color:#fff}
-  .igv-bar b{font-size:14px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .igv-bar button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:99px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer}
-  .igv-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;padding:0 10px calc(10px + env(safe-area-inset-bottom,0px))}
-  .igv-body img{display:block;margin:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;background:#fff;cursor:zoom-in}
-  .igv.zoom .igv-body img{max-width:none;max-height:none;width:1500px;cursor:zoom-out}
   #m-check .anote{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--rule);font-size:13px;line-height:1.85;color:var(--ink-2)}
   #m-check .pos{border-bottom:2px solid currentColor;padding-bottom:1px;font-family:var(--en);font-weight:700}
   #m-check .n{color:var(--pos-n)} #m-check .v{color:var(--pos-v)} #m-check .adj{color:var(--pos-adj)} #m-check .adv{color:var(--pos-adv)}
@@ -907,7 +895,7 @@ document.querySelector(".nav-in").addEventListener("click", e => { const b = e.t
   if (b.dataset.m === "etc") { if (ETC.includes(MODE)) return; let last = "ibunka"; try { last = localStorage.getItem("bg-etc") || "ibunka"; } catch (er) {} setMode(ETC.includes(last) ? last : "ibunka"); }
   else setMode(b.dataset.m); });
 $("subnav").addEventListener("click", e => { const b = e.target.closest(".st"); if (b && b.dataset.m !== MODE) setMode(b.dataset.m); });
-function stopAll(){ if (typeof igClose === "function") igClose(); document.querySelectorAll("#cVid video").forEach(v => { try { v.pause(); } catch (e) {} }); AUD.stop(); dStop(); sStop(); subPost({ t: "stop" }); rdStop(); }
+function stopAll(){ document.querySelectorAll("#cVid video").forEach(v => { try { v.pause(); } catch (e) {} }); AUD.stop(); dStop(); sStop(); subPost({ t: "stop" }); rdStop(); }
 
 /* =====================================================================
    1. 文法理解度チェック（元アプリの採点ロジックをそのまま使用）
@@ -1018,8 +1006,7 @@ const PICKS = {};
 
 function renderCheck(){
   const li = LI, L = LESSONS[li];
-  $("cVid").innerHTML = '<button class="ig-btn" type="button" data-ig="' + L.id + '"><span class="ig-i">図</span>Lesson ' + L.id + 'の文法イラスト</button>' +
-    '<h3><span class="vi">▶</span>文法の質疑応答ビデオ（1対1）</h3>' +
+  $("cVid").innerHTML = '<h3><span class="vi">▶</span>文法の質疑応答ビデオ（1対1）</h3>' +
     '<p>先生の質問のあと3秒間、自分で答えを考えてから生徒の答えを聞きましょう。</p>' +
     '<video controls playsinline preload="metadata" src="' + encodeURI(chOf(L.id) + '回目_Lesson' + chOf(L.id) + '/video/QA_Lesson' + L.id + '.mp4') + '#t=0.1"></video>';
   $("cItems").innerHTML = L.items.map((it, i) => {
@@ -1575,32 +1562,6 @@ document.addEventListener("keydown", e => {
     for (const c of ["fit1","fit2","fit3"]) { if (r.scrollWidth <= r.clientWidth + 1) break; r.classList.add(c); } };
   fit(); window.addEventListener("resize", fit); window.addEventListener("load", fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); })();
-</script>
-<div class="igv" id="igv" hidden role="dialog" aria-modal="true" aria-labelledby="igvT">
-  <div class="igv-bar"><b id="igvT"></b><button type="button" id="igvZ">拡大</button><button type="button" id="igvX">閉じる ✕</button></div>
-  <div class="igv-body" id="igvB"><img id="igvI" alt=""></div>
-</div>
-<script>
-/* 文法イラスト（インフォグラフィック）ビューア */
-function igClose(){ const v = document.getElementById("igv"); if (!v || v.hidden) return; v.hidden = true; v.classList.remove("zoom"); document.body.style.overflow = ""; }
-(function(){
-  const v = document.getElementById("igv"), img = document.getElementById("igvI"), z = document.getElementById("igvZ");
-  function setZoom(on){ v.classList.toggle("zoom", on); z.textContent = on ? "全体表示" : "拡大"; }
-  function open(id){
-    document.querySelectorAll("#cVid video").forEach(x => { try { x.pause(); } catch (e) {} });
-    document.getElementById("igvT").textContent = "Lesson " + id + "の文法イラスト";
-    img.alt = "Lesson " + id + "の文法イラスト";
-    img.src = "infographic/Lesson" + id + ".jpg";
-    setZoom(false); v.hidden = false; document.body.style.overflow = "hidden";
-    document.getElementById("igvX").focus();
-  }
-  document.getElementById("cVid").addEventListener("click", e => { const b = e.target.closest("[data-ig]"); if (b) open(b.dataset.ig); });
-  document.getElementById("igvX").addEventListener("click", igClose);
-  z.addEventListener("click", () => setZoom(!v.classList.contains("zoom")));
-  img.addEventListener("click", () => setZoom(!v.classList.contains("zoom")));
-  v.addEventListener("click", e => { if (e.target === v || e.target.id === "igvB") igClose(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !v.hidden) igClose(); });
-})();
 </script>
 </body>
 </html>
