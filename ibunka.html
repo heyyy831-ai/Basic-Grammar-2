@@ -164,6 +164,10 @@ h1{font-size:clamp(22px,5vw,30px);line-height:1.35;margin:12px 0 4px;letter-spac
 .sb .w b{font-weight:400}
 .top2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}
 @media (max-width:560px){.xr .xe{font-size:18.5px}.idx{grid-template-columns:1fr}}
+.inav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0 2px}
+.inav .ib{border:1px solid var(--rule);background:var(--paper);color:var(--navy);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700;line-height:1.5;text-decoration:none;white-space:nowrap;cursor:pointer;font-family:inherit}
+.inav .ib[aria-current="page"]{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+.inav .ib:hover:not([aria-current="page"]){background:var(--soft);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -172,6 +176,10 @@ h1{font-size:clamp(22px,5vw,30px);line-height:1.35;margin:12px 0 4px;letter-spac
     <div class="kicker"><span class="badge">異文化コミュ</span><span>英語と日本語の文化の違い</span>
       <button class="theme" id="theme" type="button">表示切替</button></div>
     <h1>異文化コミュニケーション</h1>
+    <nav class="inav" aria-label="メニュー">
+      <button class="ib" id="homeBtn" type="button">カテゴリー一覧</button>
+      <a class="ib info" id="infoBtn" href="ibunka-infographic.pdf" target="_blank" rel="noopener">インフォグラフィック版</a>
+    </nav>
     <div class="vbar">
       <label class="vsel">声<select class="vpick" aria-label="読み上げの声"></select></label>
       <button class="btn" type="button" id="rate" aria-pressed="false">ゆっくり</button>
@@ -253,6 +261,7 @@ function route(){
   const m=location.hash.match(/^#n(\d+)$/), n=m&&NOTES.find(x=>x.no===Number(m[1]));
   store.set('ibk-pos', n?location.hash:'');
   if(n) renderNote(n); else { renderIndex(); }
+  if(n) $('homeBtn').removeAttribute('aria-current'); else $('homeBtn').setAttribute('aria-current','page');
 }
 if (!location.hash) { const p=store.get('ibk-pos'); if (p) history.replaceState(null,'',p); }
 
@@ -264,6 +273,7 @@ if (EMBED) {
     if (d.t === "theme") document.documentElement.dataset.theme = d.dark ? "dark" : "light";
     if (d.t === "stop") { try { stop(); } catch (er) {} } });
 }
+$('homeBtn').onclick=()=>{ if(location.hash) location.hash=''; else toTop(); };
 window.addEventListener('hashchange',route);
 route();
 if (EMBED) parent.postMessage({ sub: true, t: "ready" }, "*");
